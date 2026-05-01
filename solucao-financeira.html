@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church SaaS — Solução Financeira</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0A0F1E;
+    --navy2:   #0F1729;
+    --navy3:   #151E35;
+    --card:    #1A2340;
+    --border:  #1E2D4A;
+    --gold:    #C9A84C;
+    --gold2:   #E8C56A;
+    --gold3:   #F5D98A;
+    --teal:    #2DD4BF;
+    --green:   #34D399;
+    --red:     #F87171;
+    --blue:    #60A5FA;
+    --purple:  #A78BFA;
+    --orange:  #FB923C;
+    --text:    #E2E8F0;
+    --muted:   #94A3B8;
+    --faint:   #475569;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,15,30,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: .02em;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(45,212,191,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(96,165,250,0.04) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 12px; font-weight: 600;
+    color: var(--gold2);
+    letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: block; animation: pulse 2s infinite; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--text);
+    animation: fadeUp .8s .1s ease both;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold3) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 20px; color: var(--muted); font-weight: 300;
+    max-width: 600px; margin: 24px auto 0;
+    animation: fadeUp .8s .2s ease both;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    animation: fadeUp .8s .3s ease both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; font-weight: 700;
+    color: var(--gold);
+  }
+  .hero-stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .1em;
+    animation: fadeUp 1s .6s ease both;
+  }
+  .scroll-dot {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .section-title em {
+    font-style: normal; color: var(--gold);
+  }
+  .section-desc {
+    font-size: 17px; color: var(--muted);
+    max-width: 600px; line-height: 1.75;
+  }
+  .section-header { margin-bottom: 64px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  /* ── FEATURE CARDS ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.3); }
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+  }
+  .feature-card h3 {
+    font-size: 18px; font-weight: 600; margin-bottom: 10px;
+    color: var(--text);
+  }
+  .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ── BIG FEATURE (2 col) ── */
+  .big-feature {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    margin-bottom: 96px;
+  }
+  .big-feature.reverse { direction: rtl; }
+  .big-feature.reverse > * { direction: ltr; }
+  .big-feature-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+  }
+  .big-feature-content h2 em { font-style: normal; color: var(--gold); }
+  .big-feature-content p { color: var(--muted); font-size: 16px; line-height: 1.75; margin-bottom: 24px; }
+
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 15px; color: var(--text);
+  }
+  .check-list li::before {
+    content: '✓'; flex-shrink: 0;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(52,211,153,0.15); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; margin-top: 2px;
+  }
+
+  /* ── MOCK SCREENS ── */
+  .mock-screen {
+    background: var(--navy2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+  }
+  .mock-topbar {
+    background: var(--navy3);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-title { font-size: 12px; color: var(--muted); margin-left: 8px; font-family: 'DM Mono', monospace; }
+  .mock-body { padding: 20px; }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .stat-cell {
+    background: var(--card);
+    padding: 16px;
+  }
+  .stat-cell-label { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-bottom: 6px; }
+  .stat-cell-val { font-size: 20px; font-weight: 700; font-family: 'DM Mono', monospace; }
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .gold { color: var(--gold); }
+  .blue-c { color: var(--blue); }
+  .teal-c { color: var(--teal); }
+  .orange-c { color: var(--orange); }
+  .purple-c { color: var(--purple); }
+
+  .mock-table { width: 100%; border-collapse: collapse; }
+  .mock-table th {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--faint); padding: 8px 10px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-table td {
+    font-size: 13px; padding: 10px 10px; color: var(--muted);
+    border-bottom: 1px solid rgba(30,45,74,0.5);
+  }
+  .mock-table td:first-child { color: var(--text); font-weight: 500; }
+
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 2px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-green { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .badge-orange { background: rgba(251,146,60,0.1); color: var(--orange); border: 1px solid rgba(251,146,60,0.2); }
+  .badge-blue { background: rgba(96,165,250,0.1); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+  .badge-red { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+  .badge-gold { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+
+  /* ── FLOW ── */
+  .flow {
+    display: flex; align-items: center; gap: 0;
+    overflow: hidden;
+  }
+  .flow-step {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-arrow {
+    color: var(--gold); font-size: 18px; flex-shrink: 0;
+    margin: 0 -1px; z-index: 1;
+    width: 32px; text-align: center;
+  }
+  .flow-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .flow-step h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .flow-step p { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* ── CONCILIATION MOCK ── */
+  .conc-pair {
+    background: var(--navy3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 12px;
+    margin-bottom: 8px;
+    transition: border-color .2s;
+  }
+  .conc-pair:hover { border-color: rgba(201,168,76,0.3); }
+  .conc-side { }
+  .conc-label { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-bottom: 4px; }
+  .conc-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .conc-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .conc-value { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 600; }
+  .conc-middle { text-align: center; }
+  .conc-score {
+    font-size: 10px; color: var(--green); font-weight: 700;
+    background: rgba(52,211,153,0.1); border-radius: 100px;
+    padding: 2px 8px; margin-bottom: 4px; display: inline-block;
+  }
+  .conc-arrow { font-size: 20px; color: var(--gold); display: block; }
+  .conc-btn {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 11px; font-weight: 600;
+    padding: 4px 12px; border-radius: 6px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+  .conc-btn:hover { background: rgba(201,168,76,0.25); }
+
+  /* ── TECH SECTION ── */
+  .tech-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .tech-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .tech-card h3 {
+    font-size: 16px; font-weight: 600; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tech-tag {
+    display: inline-flex;
+    background: var(--navy3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px; font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    margin: 4px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 40px; }
+  .timeline-dot {
+    position: absolute; left: -35px; top: 4px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot span { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: block; }
+  .timeline-item.done .timeline-dot { border-color: var(--green); }
+  .timeline-item.done .timeline-dot span { background: var(--green); }
+  .timeline-item.future .timeline-dot { border-color: var(--faint); }
+  .timeline-item.future .timeline-dot span { background: var(--faint); }
+  .timeline-phase {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--faint); margin-bottom: 4px;
+  }
+  .timeline-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .timeline-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .timeline-tag {
+    font-size: 11px; padding: 3px 10px; border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* ── MATCHING PRIORITY ── */
+  .priority-list { display: flex; flex-direction: column; gap: 16px; }
+  .priority-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 24px;
+  }
+  .priority-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; flex-shrink: 0;
+  }
+  .priority-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .priority-item p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .confidence { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--navy3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 100px 48px;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .cta-section h2 em { font-style: normal; color: var(--gold); }
+  .cta-section p { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 auto 40px; }
+
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+    color: var(--navy);
+    font-weight: 700; font-size: 15px;
+    padding: 14px 36px; border-radius: 100px;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.25);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(201,168,76,0.35); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+    color: var(--faint); font-size: 13px;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: .4; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: .3; transform: scaleY(1); }
+    50%       { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ALT SECTIONS ── */
+  .section-alt { background: var(--navy3); }
+
+  /* ── mini-bar chart ── */
+  .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; margin-top: 12px; }
+  .bar { flex: 1; border-radius: 4px 4px 0 0; min-width: 0; transition: height .5s; }
+  .bar-label { font-size: 10px; color: var(--faint); text-align: center; margin-top: 4px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    section { padding: 72px 0; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .big-feature { grid-template-columns: 1fr; gap: 40px; }
+    .big-feature.reverse { direction: ltr; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .hero-stats { gap: 32px; }
+    .two-col { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Church SaaS</div>
+  <div class="nav-links">
+    <a href="#modulos">Módulos</a>
+    <a href="#lancamentos">Lançamentos</a>
+    <a href="#conciliacao">Conciliação</a>
+    <a href="#inteligencia">Inteligência</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="hero-badge"><span></span> Módulo Financeiro — Visão Completa</div>
+    <h1>Gestão financeira<br><em>inteligente</em><br>para igrejas</h1>
+    <p class="hero-sub">
+      Da arrecadação ao extrato bancário — controle total em uma plataforma
+      projetada para a realidade das igrejas brasileiras.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Módulos ativos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Formas de match</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-label">Igrejas suportadas</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    role down
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MÓDULOS OVERVIEW -->
+<section id="modulos">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">O que está disponível</div>
+      <h2 class="section-title">Tudo que uma tesouraria precisa,<br><em>em um só lugar</em></h2>
+      <p class="section-desc">Seis módulos integrados que conversam entre si, do registro de um dízimo à conciliação com o extrato do banco.</p>
+    </div>
+
+    <div class="feature-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(52,211,153,0.1);">📊</div>
+        <h3>Dashboard Financeiro</h3>
+        <p>Visão consolidada de receitas, despesas, saldo e projeções. Filtre por ano e mês. Gráfico de fluxo de caixa comparativo com drill-down mensal.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(96,165,250,0.1);">🏷️</div>
+        <h3>Categorias</h3>
+        <p>Organize lançamentos por tipo — dízimos, ofertas, aluguel, salários. Categorias de receita e despesa com filtros rápidos e badge de totais.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(201,168,76,0.1);">💸</div>
+        <h3>Lançamentos</h3>
+        <p>Registro completo de entradas e saídas com vínculo a membros, eventos e contas bancárias. Filtros avançados e totalizadores em tempo real.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(167,139,250,0.1);">🎯</div>
+        <h3>Orçamento Anual</h3>
+        <p>Defina metas de gasto por categoria. O sistema calcula automaticamente o realizado e o percentual utilizado, com alertas visuais de estouro.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(251,146,60,0.1);">✅</div>
+        <h3>Aprovações</h3>
+        <p>Fluxo de solicitação e aprovação de despesas. Tesoureiro solicita, administrador aprova ou rejeita com justificativa. Histórico auditável.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(45,212,191,0.1);">📋</div>
+        <h3>Relatórios</h3>
+        <p>Relatórios por categoria, fluxo de caixa e comparativo orçado vs. realizado. Exportação em PDF e geração de recibos individuais por membro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LANÇAMENTOS DETAIL -->
+<section id="lancamentos" class="section-alt">
+  <div class="container">
+    <div class="big-feature reveal">
+      <div class="big-feature-content">
+        <div class="section-eyebrow">Lançamentos</div>
+        <h2>Registro preciso de <em>cada centavo</em></h2>
+        <p>Cada lançamento é vinculado a uma categoria, uma conta bancária e, opcionalmente, a um membro ou evento — criando um histórico financeiro completo e rastreável.</p>
+        <ul class="check-list">
+          <li>Tipos: Receita (dízimo, oferta, doação) e Despesa (aluguel, salário, manutenção)</li>
+          <li>Vínculo obrigatório a conta bancária — sem "caixa genérico"</li>
+          <li>Lançamentos previstos para projeção de fluxo de caixa futuro</li>
+          <li>Totalizadores em tempo real no rodapé da listagem</li>
+          <li>Lançamentos conciliados ficam bloqueados para garantir integridade</li>
+          <li>Toda alteração registrada em log de auditoria completo</li>
+        </ul>
+      </div>
+      <div>
+        <div class="mock-screen">
+          <div class="mock-topbar">
+            <div class="mock-dot" style="background:#ff5f57"></div>
+            <div class="mock-dot" style="background:#ffbd2e"></div>
+            <div class="mock-dot" style="background:#28ca41"></div>
+            <span class="mock-title">financeiro/lancamentos</span>
+          </div>
+          <div class="mock-body">
+            <div class="stat-row">
+              <div class="stat-cell">
+                <div class="stat-cell-label">Total Receitas</div>
+                <div class="stat-cell-val green">R$ 12.480</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-label">Total Despesas</div>
+                <div class="stat-cell-val red">R$ 4.920</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-label">Saldo</div>
+                <div class="stat-cell-val gold">R$ 7.560</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-label">Previstos</div>
+                <div class="stat-cell-val blue-c">R$ 2.100</div>
+              </div>
+            </div>
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th>Descrição</th>
+                  <th>Categoria</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dízimo — João Silva</td>
+                  <td style="color:var(--muted)">Dízimos</td>
+                  <td style="color:var(--green); font-family:'DM Mono',monospace">+ R$ 500,00</td>
+                  <td><span class="badge badge-green">Confirmado</span></td>
+                </tr>
+                <tr>
+                  <td>Aluguel Sede</td>
+                  <td style="color:var(--muted)">Despesas Fixas</td>
+                  <td style="color:var(--red); font-family:'DM Mono',monospace">– R$ 1.800,00</td>
+                  <td><span class="badge badge-orange">Previsto</span></td>
+                </tr>
+                <tr>
+                  <td>Oferta Retiro 2026</td>
+                  <td style="color:var(--muted)">Ofertas</td>
+                  <td style="color:var(--green); font-family:'DM Mono',monospace">+ R$ 320,00</td>
+                  <td><span class="badge badge-blue">Conciliado 🔒</span></td>
+                </tr>
+                <tr>
+                  <td>Material de Limpeza</td>
+                  <td style="color:var(--muted)">Manutenção</td>
+                  <td style="color:var(--red); font-family:'DM Mono',monospace">– R$ 180,00</td>
+                  <td><span class="badge badge-green">Confirmado</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTAS BANCÁRIAS -->
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Fundação da conciliação</div>
+      <h2 class="section-title">Contas bancárias <em>estruturadas</em></h2>
+      <p class="section-desc">Cada lançamento é vinculado a uma conta bancária real. O sistema suporta múltiplas contas — corrente, poupança, caixa físico — todas com saldo calculado dinamicamente.</p>
+    </div>
+    <div class="two-col reveal">
+      <div class="mock-screen">
+        <div class="mock-topbar">
+          <div class="mock-dot" style="background:#ff5f57"></div>
+          <div class="mock-dot" style="background:#ffbd2e"></div>
+          <div class="mock-dot" style="background:#28ca41"></div>
+          <span class="mock-title">financeiro/contas-bancarias</span>
+        </div>
+        <div class="mock-body">
+          <table class="mock-table">
+            <thead>
+              <tr><th>Conta</th><th>Tipo</th><th>Saldo Atual</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bradesco Corrente</td>
+                <td><span class="badge badge-blue">corrente</span></td>
+                <td style="color:var(--green);font-family:'DM Mono',monospace">R$ 8.240,50</td>
+                <td><span class="badge badge-green">Ativo</span></td>
+              </tr>
+              <tr>
+                <td>Caixa Poupança</td>
+                <td><span class="badge badge-gold">poupança</span></td>
+                <td style="color:var(--green);font-family:'DM Mono',monospace">R$ 15.000,00</td>
+                <td><span class="badge badge-green">Ativo</span></td>
+              </tr>
+              <tr>
+                <td>Caixa Físico</td>
+                <td><span class="badge badge-orange">caixa</span></td>
+                <td style="color:var(--green);font-family:'DM Mono',monospace">R$ 320,00</td>
+                <td><span class="badge badge-green">Ativo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="feature-card" style="padding:20px;">
+          <div style="font-size:22px;margin-bottom:8px;">🏦</div>
+          <h3 style="font-size:15px;margin-bottom:6px;">Saldo de abertura</h3>
+          <p style="font-size:13px;">Ao cadastrar uma conta, o saldo inicial é registrado como um lançamento de abertura rastreável — mantendo o histórico íntegro desde o primeiro dia.</p>
+        </div>
+        <div class="feature-card" style="padding:20px;">
+          <div style="font-size:22px;margin-bottom:8px;">🔄</div>
+          <h3 style="font-size:15px;margin-bottom:6px;">Transferências entre contas</h3>
+          <p style="font-size:13px;">Movimentações internas entre contas da mesma igreja são registradas automaticamente como débito + crédito vinculados, sem distorcer os relatórios.</p>
+        </div>
+        <div class="feature-card" style="padding:20px;">
+          <div style="font-size:22px;margin-bottom:8px;">⚡</div>
+          <h3 style="font-size:15px;margin-bottom:6px;">Saldo dinâmico</h3>
+          <p style="font-size:13px;">O saldo atual é sempre calculado em tempo real somando todos os lançamentos conciliados — nunca um valor estático que pode divergir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONCILIAÇÃO INTRO -->
+<section id="conciliacao" class="section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Conciliação Bancária</div>
+      <h2 class="section-title">O que você registrou<br>bate com o que o <em>banco registrou?</em></h2>
+      <p class="section-desc">A conciliação bancária compara seu controle interno com o extrato oficial do banco, detectando divergências antes que virem problemas.</p>
+    </div>
+
+    <!-- FLOW -->
+    <div class="flow reveal" style="margin-bottom:64px;">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h4>Importar Extrato</h4>
+        <p>Upload do arquivo OFX ou CSV diretamente do banco</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h4>Matching Automático</h4>
+        <p>Sistema identifica e sugere pares com score de confiança</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h4>Revisão Manual</h4>
+        <p>Itens sem sugestão entram em modo de conciliação manual</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h4>Fechar Período</h4>
+        <p>Saldo do sistema confirmado igual ao saldo do banco</p>
+      </div>
+    </div>
+
+    <!-- MOCK CONCILIAÇÃO -->
+    <div class="reveal">
+      <div class="mock-screen">
+        <div class="mock-topbar">
+          <div class="mock-dot" style="background:#ff5f57"></div>
+          <div class="mock-dot" style="background:#ffbd2e"></div>
+          <div class="mock-dot" style="background:#28ca41"></div>
+          <span class="mock-title">financeiro/conciliacao — Matches Sugeridos (3)</span>
+        </div>
+        <div class="mock-body">
+          <!-- par 1 -->
+          <div class="conc-pair">
+            <div class="conc-side">
+              <div class="conc-label">Extrato do banco</div>
+              <div class="conc-name">PIX RECEBIDO — JOAO C SILVA</div>
+              <div class="conc-detail">28/04/2026 · Bradesco Corrente</div>
+              <div class="conc-value green" style="margin-top:6px;">+ R$ 500,03</div>
+            </div>
+            <div class="conc-middle">
+              <div class="conc-score">95% — Centavos</div>
+              <span class="conc-arrow">↔</span>
+              <button class="conc-btn">Confirmar</button>
+            </div>
+            <div class="conc-side" style="text-align:right;">
+              <div class="conc-label">Lançamento no sistema</div>
+              <div class="conc-name">Dízimo — João Carlos Silva</div>
+              <div class="conc-detail">28/04/2026 · Evento: Encontro de Mulheres</div>
+              <div class="conc-value green" style="margin-top:6px;">R$ 500,00</div>
+            </div>
+          </div>
+          <!-- par 2 -->
+          <div class="conc-pair">
+            <div class="conc-side">
+              <div class="conc-label">Extrato do banco</div>
+              <div class="conc-name">PIX RECEBIDO — EMPRESA XYZ — RETIRO26</div>
+              <div class="conc-detail">27/04/2026 · Bradesco Corrente</div>
+              <div class="conc-value green" style="margin-top:6px;">+ R$ 1.200,00</div>
+            </div>
+            <div class="conc-middle">
+              <div class="conc-score">90% — Código</div>
+              <span class="conc-arrow">↔</span>
+              <button class="conc-btn">Confirmar</button>
+            </div>
+            <div class="conc-side" style="text-align:right;">
+              <div class="conc-label">Lançamento no sistema</div>
+              <div class="conc-name">Oferta Retiro 2026</div>
+              <div class="conc-detail">27/04/2026 · Categoria: Eventos</div>
+              <div class="conc-value green" style="margin-top:6px;">R$ 1.200,00</div>
+            </div>
+          </div>
+          <!-- par 3 orphan -->
+          <div class="conc-pair" style="border-color:rgba(251,146,60,0.3);">
+            <div class="conc-side">
+              <div class="conc-label">Extrato do banco</div>
+              <div class="conc-name">TARIFA MANUTENCAO CONTA</div>
+              <div class="conc-detail">26/04/2026 · Bradesco Corrente</div>
+              <div class="conc-value red" style="margin-top:6px;">– R$ 18,90</div>
+            </div>
+            <div class="conc-middle">
+              <div class="conc-score" style="background:rgba(251,146,60,0.1);color:var(--orange);">Sem match</div>
+              <span class="conc-arrow" style="color:var(--orange);">?</span>
+              <button class="conc-btn" style="border-color:rgba(251,146,60,0.3);color:var(--orange);background:rgba(251,146,60,0.1);">Ignorar</button>
+            </div>
+            <div class="conc-side" style="text-align:right;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;">
+              <div style="font-size:12px;color:var(--faint);">Nenhum lançamento<br>correspondente</div>
+              <button class="conc-btn" style="margin-top:8px;border-color:rgba(96,165,250,0.3);color:var(--blue);background:rgba(96,165,250,0.1);">Criar lançamento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTELIGÊNCIA / MATCHING -->
+<section id="inteligencia">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Motor de Matching</div>
+      <h2 class="section-title">Quatro formas de identificar<br><em>automaticamente</em> cada transação</h2>
+      <p class="section-desc">O sistema usa uma hierarquia de estratégias para casar itens do extrato com lançamentos — do mais preciso ao mais genérico. Projetado para receber IA no futuro sem refatoração.</p>
+    </div>
+
+    <div class="priority-list reveal">
+      <div class="priority-item">
+        <div class="priority-num" style="background:rgba(52,211,153,0.1);color:var(--green);">1</div>
+        <div>
+          <h4>Identificador por Centavos <span class="confidence" style="color:var(--green);">95% confiança</span></h4>
+          <p>A pessoa que faz o PIX inclui 2 dígitos nos centavos para indicar o destino. Ex: R$ 150,<strong style="color:var(--gold);">03</strong> → "Encontro de Mulheres". Configurável por igreja. Sem necessidade de digitar nenhum código — só escolher o valor certo.</p>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num" style="background:rgba(96,165,250,0.1);color:var(--blue);">2</div>
+        <div>
+          <h4>Código de Destino na Descrição <span class="confidence" style="color:var(--blue);">90% confiança</span></h4>
+          <p>O pagante digita um código memorável na descrição do PIX. Ex: "PIX para Igreja — <strong style="color:var(--gold);">RETIRO26</strong>". Cada evento ou grupo tem seu próprio código único, definido pelo administrador no cadastro.</p>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num" style="background:rgba(167,139,250,0.1);color:var(--purple);">3</div>
+        <div>
+          <h4>Valor + Data com Tolerância <span class="confidence" style="color:var(--purple);">70% confiança</span></h4>
+          <p>O sistema busca lançamentos não conciliados com o mesmo valor e data próxima (tolerância de ±3 dias configurável). Funciona sem nenhuma ação do pagante — é o fallback padrão para transações simples.</p>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num" style="background:rgba(201,168,76,0.1);color:var(--gold);">+</div>
+        <div>
+          <h4>Identificador de Pagador (aprende com o tempo)</h4>
+          <p>Na primeira vez que "JOAO C SILVA / Bradesco" aparece no extrato, o conciliador associa ao membro João Carlos Silva. Ele confirma por notificação. Da segunda vez em diante, o sistema já sabe quem é — confiança cresce com o uso.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:48px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(45,212,191,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;">🤖</div>
+        <div>
+          <div style="font-size:15px;font-weight:600;">Preparado para Inteligência Artificial</div>
+          <div style="font-size:13px;color:var(--muted);">Arquitetura extensível sem refatoração futura</div>
+        </div>
+        <div class="badge badge-gold" style="margin-left:auto;">Roadmap</div>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.7;">O motor de matching foi implementado por trás de uma interface <span style="font-family:'DM Mono',monospace;color:var(--teal);">IMatchingStrategy</span>. A implementação atual usa regras determinísticas. Quando chegar a hora, a <span style="font-family:'DM Mono',monospace;color:var(--teal);">AiMatchingStrategy</span> entra no lugar sem tocar no restante do sistema — e a tabela de identificadores de pagadores já funciona como dataset de treinamento natural.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEGURANÇA E AUDITORIA -->
+<section class="section-alt">
+  <div class="container">
+    <div class="big-feature reverse reveal">
+      <div class="big-feature-content">
+        <div class="section-eyebrow">Integridade e Controle</div>
+        <h2>Toda ação deixa um <em>rastro permanente</em></h2>
+        <p>O módulo financeiro foi projetado com o nível de rigor de um ERP profissional — bloqueios, aprovações e auditoria completa de cada operação.</p>
+        <ul class="check-list">
+          <li>Lançamentos conciliados ficam somente leitura — requerem desconciliação explícita para editar</li>
+          <li>Toda mutação gravada em <code style="font-family:'DM Mono',monospace;color:var(--teal);">auditoria_logs</code> com valores anteriores e novos</li>
+          <li>Fluxo de aprovação de despesas com histórico de decisões</li>
+          <li>Fechamento de período — saldo do sistema confirma com saldo do banco antes de fechar</li>
+          <li>Itens ignorados exigem motivo obrigatório — sem "sumir" de transações sem explicação</li>
+          <li>Isolamento total por igreja — um tenant nunca acessa dados de outro</li>
+        </ul>
+      </div>
+      <div>
+        <div class="mock-screen">
+          <div class="mock-topbar">
+            <div class="mock-dot" style="background:#ff5f57"></div>
+            <div class="mock-dot" style="background:#ffbd2e"></div>
+            <div class="mock-dot" style="background:#28ca41"></div>
+            <span class="mock-title">financeiro/aprovacoes</span>
+          </div>
+          <div class="mock-body">
+            <table class="mock-table">
+              <thead>
+                <tr><th>Despesa</th><th>Valor</th><th>Solicitante</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Material Gráfico — Retiro</td>
+                  <td style="font-family:'DM Mono',monospace;color:var(--red)">R$ 850,00</td>
+                  <td style="color:var(--muted)">Pedro Lima</td>
+                  <td><span class="badge badge-orange">Pendente</span></td>
+                </tr>
+                <tr>
+                  <td>Equipamento de Som</td>
+                  <td style="font-family:'DM Mono',monospace;color:var(--red)">R$ 3.200,00</td>
+                  <td style="color:var(--muted)">Ana Costa</td>
+                  <td><span class="badge badge-green">Aprovado ✓</span></td>
+                </tr>
+                <tr>
+                  <td>Aluguel Ônibus</td>
+                  <td style="font-family:'DM Mono',monospace;color:var(--red)">R$ 600,00</td>
+                  <td style="color:var(--muted)">Marcos Silva</td>
+                  <td><span class="badge badge-red">Rejeitado ✗</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="margin-top:16px;padding:12px;background:var(--navy3);border-radius:8px;border:1px solid var(--border);">
+              <div style="font-size:11px;color:var(--faint);margin-bottom:4px;">LOG DE AUDITORIA — último registro</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--teal);">
+                [2026-04-28 16:42] ChurchAdmin → Aprovar<br>
+                <span style="color:var(--muted)">FinanceiroAprovacao #a3f2 | Equipamento de Som</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RELATÓRIOS -->
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Relatórios</div>
+      <h2 class="section-title">Da planilha ao PDF em <em>segundos</em></h2>
+      <p class="section-desc">Relatórios prontos para prestar contas ao conselho, membros ou liderança — sem precisar exportar para Excel e formatar manualmente.</p>
+    </div>
+    <div class="feature-grid reveal">
+      <div class="feature-card">
+        <div style="font-size:32px;margin-bottom:16px;">📂</div>
+        <h3>Resumo por Categoria</h3>
+        <p>Totais de receitas e despesas agrupados por categoria para o período. Ideal para prestação de contas mensal ao conselho.</p>
+      </div>
+      <div class="feature-card">
+        <div style="font-size:32px;margin-bottom:16px;">📈</div>
+        <h3>Fluxo de Caixa</h3>
+        <p>Comparativo mensal de entradas e saídas ao longo do ano. Identifica meses deficitários e picos de arrecadação com visualização gráfica.</p>
+      </div>
+      <div class="feature-card">
+        <div style="font-size:32px;margin-bottom:16px;">🎯</div>
+        <h3>Orçado vs. Realizado</h3>
+        <p>Compara as metas definidas no orçamento anual com o que foi efetivamente gasto — percentual de utilização e saldo disponível por categoria.</p>
+      </div>
+      <div class="feature-card">
+        <div style="font-size:32px;margin-bottom:16px;">🧾</div>
+        <h3>Recibo por Pessoa</h3>
+        <p>Gera um PDF com todos os lançamentos vinculados a um membro específico. Útil para declaração de dízimos e comprovantes individuais.</p>
+      </div>
+      <div class="feature-card">
+        <div style="font-size:32px;margin-bottom:16px;">📥</div>
+        <h3>Exportação PDF</h3>
+        <p>Qualquer relatório pode ser exportado em PDF com um clique — formatado e pronto para impressão ou envio por e-mail.</p>
+      </div>
+      <div class="feature-card">
+        <div style="font-size:32px;margin-bottom:16px;">🔍</div>
+        <h3>Histórico de Conciliação</h3>
+        <p>Registro completo de todos os períodos conciliados — saldo inicial, saldo final e saldo do extrato lado a lado para auditoria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Para quem é técnico</div>
+      <h2 class="section-title">Arquitetura <em>sólida</em> por baixo</h2>
+      <p class="section-desc">Construído para crescer sem reescrever. Padrões de mercado aplicados desde o primeiro commit.</p>
+    </div>
+    <div class="tech-grid reveal">
+      <div class="tech-card">
+        <h3><span style="font-size:20px;">⚙️</span> Backend</h3>
+        <div>
+          <span class="tech-tag">.NET 8</span>
+          <span class="tech-tag">C# 12</span>
+          <span class="tech-tag">Entity Framework Core</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Result Pattern</span>
+          <span class="tech-tag">IMatchingStrategy</span>
+          <span class="tech-tag">BaseService + Auditoria</span>
+          <span class="tech-tag">Multi-tenant via JWKS</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <h3><span style="font-size:20px;">🖥️</span> Frontend</h3>
+        <div>
+          <span class="tech-tag">Next.js 16</span>
+          <span class="tech-tag">App Router</span>
+          <span class="tech-tag">TanStack Query v5</span>
+          <span class="tech-tag">Zustand</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Shadcn/Radix UI</span>
+          <span class="tech-tag">MatDash Design System</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <h3><span style="font-size:20px;">🗄️</span> Banco de Dados</h3>
+        <div>
+          <span class="tech-tag">contas_bancarias</span>
+          <span class="tech-tag">extrato_bancario</span>
+          <span class="tech-tag">conciliacao_importacoes</span>
+          <span class="tech-tag">conciliacao_motivos</span>
+          <span class="tech-tag">identificadores_recebimentos</span>
+          <span class="tech-tag">conciliacao_periodos</span>
+          <span class="tech-tag">financeiro_lancamentos +</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <h3><span style="font-size:20px;">🔐</span> Segurança</h3>
+        <div>
+          <span class="tech-tag">RBAC por pessoa_roles</span>
+          <span class="tech-tag">Supabase Auth JWT</span>
+          <span class="tech-tag">RequireModulo financeiro</span>
+          <span class="tech-tag">Global Query Filters</span>
+          <span class="tech-tag">Auditoria completa</span>
+          <span class="tech-tag">Bloqueio de conciliados</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Roadmap</div>
+      <h2 class="section-title">O que está pronto e<br>o que <em>vem a seguir</em></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item done">
+        <div class="timeline-dot"><span></span></div>
+        <div class="timeline-phase">Fase 1 — Concluído</div>
+        <div class="timeline-title">Módulo Financeiro Core</div>
+        <div class="timeline-desc">Dashboard, categorias, lançamentos, orçamento anual, aprovações de despesas e relatórios com exportação PDF. Sistema de módulos por tenant implementado e ativo.</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag badge-green">Dashboard</span>
+          <span class="timeline-tag badge-green">Lançamentos</span>
+          <span class="timeline-tag badge-green">Orçamento</span>
+          <span class="timeline-tag badge-green">Aprovações</span>
+          <span class="timeline-tag badge-green">Relatórios</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"><span></span></div>
+        <div class="timeline-phase">Fase 2 — Em implementação</div>
+        <div class="timeline-title">Conciliação Bancária</div>
+        <div class="timeline-desc">Contas bancárias, importação OFX/CSV, motor de matching com 4 estratégias, identificação automática de pagadores com aprendizado progressivo e fechamento de período.</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag badge-blue">Contas Bancárias</span>
+          <span class="timeline-tag badge-blue">Importação OFX/CSV</span>
+          <span class="timeline-tag badge-blue">Matching Automático</span>
+          <span class="timeline-tag badge-blue">Identificador por Centavos</span>
+          <span class="timeline-tag badge-blue">Código de Destino PIX</span>
+        </div>
+      </div>
+
+      <div class="timeline-item future">
+        <div class="timeline-dot"><span></span></div>
+        <div class="timeline-phase">Fase 3 — Planejado</div>
+        <div class="timeline-title">Matching por Inteligência Artificial</div>
+        <div class="timeline-desc">A interface IMatchingStrategy já foi implementada para receber uma AiMatchingStrategy sem refatoração. A tabela de identificadores de pagadores funciona como dataset de treinamento natural acumulado desde o dia 1.</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag badge-gold">AiMatchingStrategy</span>
+          <span class="timeline-tag badge-gold">Dataset automático</span>
+          <span class="timeline-tag badge-gold">Confiança adaptativa</span>
+        </div>
+      </div>
+
+      <div class="timeline-item future">
+        <div class="timeline-dot"><span></span></div>
+        <div class="timeline-phase">Fase 4 — Futuro</div>
+        <div class="timeline-title">Open Finance &amp; Integrações</div>
+        <div class="timeline-desc">Conexão direta com APIs bancárias via Open Finance — extrato importado automaticamente sem precisar baixar arquivo. Integração com meios de pagamento para reconciliação de boletos e cobranças recorrentes.</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag" style="background:rgba(71,85,105,0.3);color:var(--faint);">Open Finance</span>
+          <span class="timeline-tag" style="background:rgba(71,85,105,0.3);color:var(--faint);">Extrato automático</span>
+          <span class="timeline-tag" style="background:rgba(71,85,105,0.3);color:var(--faint);">Cobranças recorrentes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section reveal">
+  <h2>Uma solução financeira<br><em>completa e segura</em></h2>
+  <p>Do primeiro dízimo registrado à conciliação com o extrato do banco — sua igreja no controle total das finanças.</p>
+  <a href="#modulos" class="btn-gold">
+    ↑ Voltar ao início
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span>Church SaaS</span> · Módulo Financeiro · Documentação interna
+  </div>
+  <div>Abril 2026 · Versão 2.0</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger feature cards
+  document.querySelectorAll('.feature-grid').forEach(grid => {
+    grid.querySelectorAll('.feature-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 80}ms`;
+    });
+  });
+</script>
+</body>
+</html>
